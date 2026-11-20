@@ -1,0 +1,199 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - link:
+                - /url: /
+              - generic:
+                - button:
+                  - generic: Articles
+                - button
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - link:
+                    - /url: /
+                  - generic:
+                    - heading [level=2]: Stay in touch
+                    - list:
+                      - listitem:
+                        - link:
+                          - /url: https://x.com/Qiming685481
+                      - listitem:
+                        - link:
+                          - /url: https://www.linkedin.com/in/qimingliu1382/
+                      - listitem:
+                        - button
+                        - status
+                  - generic:
+                    - button:
+                      - generic: Articles
+                    - button
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=2]:
+                  - text: poem of
+                  - emphasis: life
+              - list:
+                - listitem:
+                  - link:
+                    - /url: /blog/i-ching
+                    - generic:
+                      - heading [level=2]: I Ching
+                    - generic: ↗
+                - listitem:
+                  - link:
+                    - /url: /blog/i-hate-cs-i-thank-cs
+                    - generic:
+                      - heading [level=2]: Emotion and engineering
+                    - generic: ↗
+                - listitem:
+                  - link:
+                    - /url: /blog/the-matches
+                    - generic:
+                      - heading [level=2]: The matches
+                    - generic: ↗
+      - generic:
+        - generic:
+          - generic:
+            - main:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading [level=1]: A developer dreaming of being an artist
+                      - paragraph:
+                        - text: I am the developer of
+                        - link:
+                          - /url: https://naviya.tech
+                          - text: Naviya
+                        - text: ", a travel planner that maps real local happenings to a trip itinerary."
+                      - paragraph: I participated in 3 startup projects, Pomu - help fashion brands find manufactures, gotton into LvlUp Ventures and NYU startup bootcamp and Innovention at Tandon Future Lab. During the process working with fashion brands, I participated with photo shooting, marketing and website design. After Pomu, I worked as developer at stewardsAI, built a bus express route recommendation system.
+                    - generic:
+                      - region:
+                        - generic:
+                          - paragraph: Work in motion
+                          - heading [level=2]: Recent updates
+                          - paragraph: Things I’ve been building, exploring, and putting into the world.
+                        - region:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - heading [level=3]: Pomu
+                                - paragraph: Platform helping fashion brands find manufacturers. Participated in LvlUp Ventures, NYU startup bootcamp, and Innovention at Tandon Future Lab.
+                                - generic:
+                                  - paragraph: "Achievements:"
+                                  - generic:
+                                    - link:
+                                      - /url: https://www.lvlup.vc/
+                                      - text: LvlUp Ventures
+                                    - link:
+                                      - /url: https://entrepreneur.nyu.edu/resource/bootcamps/
+                                      - text: NYU Startup Bootcamp
+                                    - link:
+                                      - /url: https://engineering.nyu.edu/research-innovation/entrepreneurship/innovention
+                                      - text: Innovention
+                                - generic:
+                                  - generic: Fashion Tech
+                                  - generic: Manufacturing
+                                  - generic: B2B Platform
+                                - link:
+                                  - /url: https://pomu.io/
+                                  - text: View Project
+                            - generic:
+                              - generic:
+                                - heading [level=3]: StewardsAI
+                                - paragraph: Built a bus express route recommendation system as a developer. AI-powered transportation optimization focusing on intelligent route planning.
+                                - generic:
+                                  - generic: AI
+                                  - generic: Transportation
+                                  - generic: Route Optimization
+                                  - generic: Urban Planning
+                                - link:
+                                  - /url: https://www.stewards.ai/
+                                  - text: View Project
+                            - generic:
+                              - generic:
+                                - heading [level=3]: Môme Choix
+                                - paragraph: Premier baby and kids clothing brand dedicated to high-quality products that combine comfort, sustainability, and style.
+                                - generic:
+                                  - generic: Fashion
+                                  - generic: E-commerce
+                                  - generic: Sustainability
+                                  - generic: Baby & Kids
+                                - link:
+                                  - /url: https://momechoix.vercel.app/
+                                  - text: View Project
+          - button [disabled]:
+            - generic: cities and stories
+            - generic: ↓
+    - generic "Cities":
+      - generic:
+        - button "Back to home" [disabled]:
+          - generic: ↑
+          - text: Back to home
+      - region "poem of city":
+        - generic:
+          - generic:
+            - generic: A personal atlas
+            - generic: Four cities / Two shores / One ocean
+          - generic:
+            - heading "poem of city" [level=2]:
+              - emphasis: poem of
+              - strong: city
+            - generic: Follow the crossing ↓
+        - generic:
+          - generic:
+            - generic:
+              - generic: 01 / The familiar shore
+              - paragraph: China中国
+            - article "Korla":
+              - generic:
+                - generic: 01 / Xinjiang, China
+                - generic: –2018
+              - generic:
+                - heading "Korla" [level=3]
+                - generic: 库尔勒
+              - figure "Earth"
+              - paragraph: An oasis at the edge of the desert.
+              - paragraph: Sand dunes meet a green riverbank. Beyond the poplars, a modern city rises into the wide Xinjiang sky.
+            - article "Beijing":
+              - generic:
+                - generic: 02 / Beijing, China
+                - generic: 2018–2022
+              - generic:
+                - heading "Beijing" [level=3]
+                - generic: 北京
+              - figure "Fire"
+              - paragraph: Four years in the capital.
+              - paragraph: Undergrad among hutongs and ring roads, where old courtyards sit beside the new city.
+          - generic:
+            - generic:
+              - generic: 02 / A widening horizon
+              - paragraph: United States
+            - article "Berkeley":
+              - generic:
+                - generic: 03 / California, USA
+                - generic: "2022"
+              - generic:
+                - heading "Berkeley" [level=3]
+              - figure "Wood"
+              - paragraph: Big ideas, with a view of the Bay.
+              - paragraph: An exchange semester of fog on the hills, the Campanile above campus, and the Bay below.
+            - article "New York":
+              - generic:
+                - generic: 04 / New York, USA
+                - generic: 2023–
+              - generic:
+                - heading "New York" [level=3]
+              - figure "Metal"
+              - paragraph: A new chapter at NYU.
+              - paragraph: Graduate school in a city of steel and water, where every block moves a little faster.
+  - alert [ref=e332]

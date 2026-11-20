@@ -283,8 +283,8 @@ const RootLayoutInner = ({ children, isHome, isBlog }) => {
             }} />
           </div>
           <Container className="pt-4">
-            <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-white/20 pb-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#efd7a5]">Notes along the way</p>
+            <div className="mb-6 border-b border-white/20 pb-6">
+              <h2 className="font-display text-[clamp(40px,5.5vw,72px)] font-medium leading-none tracking-[-0.045em] text-[#f6efd9]">poem of <em className="font-serif font-normal italic text-[#efd7a5]">life</em></h2>
             </div>
             <ArticleList night />
           </Container>
