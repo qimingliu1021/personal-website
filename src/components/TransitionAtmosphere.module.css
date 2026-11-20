@@ -121,13 +121,13 @@
 }
 .moon {
   position: absolute;
-  top: 28%;
-  right: 8%;
-  width: 52px;
-  height: 52px;
+  top: 44%;
+  right: 5%;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  box-shadow: inset -10px -7px 0 #e8d8a7;
-  opacity: .5;
+  box-shadow: inset 12px -10px 0 #c9b483;
+  opacity: .75;
 
 }
 .skyHint {
@@ -155,4 +155,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .transition { display: none; }
+}
+
+@media (max-width: 640px) {
+  .moon { top: 10%; right: 30%; width: 44px; height: 44px; box-shadow: inset 9px -7px 0 #c9b483; }
 }

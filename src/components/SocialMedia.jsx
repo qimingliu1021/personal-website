@@ -35,7 +35,10 @@ export const SocialMediaProfiles = [
   { title: "LinkedIn", href: "https://www.linkedin.com/in/qimingliu1382/", icon: BsLinkedin },
 ];
 
-export default function SocialMedia({ className, invert = false }) {
+export default function SocialMedia({ className, invert = false, circled = false }) {
+  const itemClass = circled
+    ? "inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-14 sm:w-14"
+    : "inline-flex rounded p-1 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
   const [status, setStatus] = useState("");
   const timer = useRef(null);
   const tooltipId = useId();
@@ -55,14 +58,14 @@ export default function SocialMedia({ className, invert = false }) {
     timer.current = setTimeout(() => setStatus(""), 4000);
   };
   return (
-    <ul role="list" className={clsx("flex items-center gap-x-10", invert ? "text-white" : "text-neutral-950", className)}>
+    <ul role="list" className={clsx("flex items-center gap-x-10", invert ? (circled ? "text-[#f6efd9]" : "text-white") : "text-neutral-950", className)}>
       {SocialMediaProfiles.map(({ title, href, icon: Icon }) => <li key={title}>
-        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={title} className="inline-flex rounded p-1 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={title} className={itemClass}>
           <Icon className="h-5 w-5 fill-current" />
         </a>
       </li>)}
       <li className="group relative">
-        <button type="button" onClick={copyEmail} aria-label={`Copy email address ${EMAIL}`} aria-describedby={tooltipId} className="inline-flex rounded p-1 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+        <button type="button" onClick={copyEmail} aria-label={`Copy email address ${EMAIL}`} aria-describedby={tooltipId} className={itemClass}>
           {status === "Successfully copied!" ? <BsCheck2 className="h-5 w-5" /> : <BsEnvelope className="h-5 w-5" />}
         </button>
         <div id={tooltipId} role="tooltip" className={clsx("absolute left-1/2 top-full z-[60] w-max max-w-[240px] -translate-x-1/2 pt-3 text-center text-xs transition-opacity", status ? "visible opacity-100" : "invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100")}>

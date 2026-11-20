@@ -1,0 +1,184 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic "Home" [ref=e4]:
+      - banner:
+        - generic [ref=e8]:
+          - link "Home" [ref=e9] [cursor=pointer]:
+            - /url: /
+            - img "Qiming Logo" [ref=e10]
+          - generic [ref=e11]:
+            - button "Articles" [ref=e12] [cursor=pointer]
+            - button "Toggle navigation" [ref=e20] [cursor=pointer]
+        - generic [ref=e24]:
+          - generic [ref=e28]:
+            - link [ref=e29] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e31]:
+              - button [ref=e32] [cursor=pointer]:
+                - generic [ref=e33]: Articles
+              - button [ref=e40] [cursor=pointer]
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - heading [level=2] [ref=e47]:
+                - text: poem of
+                - emphasis [ref=e48]: life
+              - list [ref=e49]:
+                - listitem [ref=e50]:
+                  - link [ref=e51] [cursor=pointer]:
+                    - /url: /blog/i-ching
+                    - generic [ref=e52]: "01"
+                    - heading [level=2] [ref=e53]: I Ching
+                    - generic [ref=e54]: ↗
+                - listitem [ref=e55]:
+                  - link [ref=e56] [cursor=pointer]:
+                    - /url: /blog/i-hate-cs-i-thank-cs
+                    - generic [ref=e57]: "02"
+                    - heading [level=2] [ref=e58]: Emotion Engineering
+                    - generic [ref=e59]: ↗
+                - listitem [ref=e60]:
+                  - link [ref=e61] [cursor=pointer]:
+                    - /url: /blog/the-matches
+                    - generic [ref=e62]: "03"
+                    - heading [level=2] [ref=e63]: The matches
+                    - generic [ref=e64]: ↗
+            - generic [ref=e65]:
+              - paragraph [ref=e66]: Stay in touch
+              - list [ref=e67]:
+                - listitem [ref=e68]:
+                  - link [ref=e69] [cursor=pointer]:
+                    - /url: https://x.com/Qiming685481
+                - listitem [ref=e72]:
+                  - link [ref=e73] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/in/qimingliu1382/
+                - listitem [ref=e76]:
+                  - button [ref=e77] [cursor=pointer]
+                  - status [ref=e80]
+      - generic [ref=e82]:
+        - main [ref=e84]:
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - heading "A developer dreaming of being an artist" [level=1] [ref=e89]
+              - paragraph [ref=e90]:
+                - text: I am the developer of
+                - link "Naviya" [ref=e91] [cursor=pointer]:
+                  - /url: https://naviya.tech
+                - text: ", a travel planner that maps real local happenings to a trip itinerary."
+              - paragraph [ref=e92]: I participated in 3 startup projects, Pomu - help fashion brands find manufactures, gotton into LvlUp Ventures and NYU startup bootcamp and Innovention at Tandon Future Lab. During the process working with fashion brands, I participated with photo shooting, marketing and website design. After Pomu, I worked as developer at stewardsAI, built a bus express route recommendation system.
+            - region [ref=e94]:
+              - generic [ref=e95]:
+                - paragraph [ref=e96]: Work in motion
+                - heading "Recent updates" [level=2] [ref=e97]
+                - paragraph [ref=e98]: Things I’ve been building, exploring, and putting into the world.
+              - region "Recent updates" [ref=e99]:
+                - generic [ref=e100]:
+                  - generic [ref=e101]:
+                    - img "Pomu 1" [ref=e104]
+                    - generic [ref=e113]:
+                      - heading "Pomu" [level=3] [ref=e114]
+                      - paragraph [ref=e115]: Platform helping fashion brands find manufacturers. Participated in LvlUp Ventures, NYU startup bootcamp, and Innovention at Tandon Future Lab.
+                      - generic [ref=e116]:
+                        - paragraph [ref=e117]: "Achievements:"
+                        - generic [ref=e118]:
+                          - link "LvlUp Ventures" [ref=e119] [cursor=pointer]:
+                            - /url: https://www.lvlup.vc/
+                          - link "NYU Startup Bootcamp" [ref=e120] [cursor=pointer]:
+                            - /url: https://entrepreneur.nyu.edu/resource/bootcamps/
+                          - link "Innovention" [ref=e121] [cursor=pointer]:
+                            - /url: https://engineering.nyu.edu/research-innovation/entrepreneurship/innovention
+                      - generic [ref=e122]:
+                        - generic [ref=e123]: Fashion Tech
+                        - generic [ref=e124]: Manufacturing
+                        - generic [ref=e125]: B2B Platform
+                      - link "View Project" [ref=e126] [cursor=pointer]:
+                        - /url: https://pomu.io/
+                  - generic [ref=e129]:
+                    - img "StewardsAI 1" [ref=e132]
+                    - generic [ref=e144]:
+                      - heading "StewardsAI" [level=3] [ref=e145]
+                      - paragraph [ref=e146]: Built a bus express route recommendation system as a developer. AI-powered transportation optimization focusing on intelligent route planning.
+                      - generic [ref=e147]:
+                        - generic [ref=e148]: AI
+                        - generic [ref=e149]: Transportation
+                        - generic [ref=e150]: Route Optimization
+                        - generic [ref=e151]: Urban Planning
+                      - link "View Project" [ref=e152] [cursor=pointer]:
+                        - /url: https://www.stewards.ai/
+                  - generic [ref=e155]:
+                    - img "Môme Choix 1" [ref=e158]
+                    - generic [ref=e164]:
+                      - heading "Môme Choix" [level=3] [ref=e165]
+                      - paragraph [ref=e166]: Premier baby and kids clothing brand dedicated to high-quality products that combine comfort, sustainability, and style.
+                      - generic [ref=e167]:
+                        - generic [ref=e168]: Fashion
+                        - generic [ref=e169]: E-commerce
+                        - generic [ref=e170]: Sustainability
+                        - generic [ref=e171]: Baby & Kids
+                      - link "View Project" [ref=e172] [cursor=pointer]:
+                        - /url: https://momechoix.vercel.app/
+        - button "Enter Cities" [ref=e175] [cursor=pointer]:
+          - generic [ref=e176]: cities and stories
+          - generic [ref=e177]: ↓
+    - generic [ref=e184]:
+      - button [ref=e186] [cursor=pointer]:
+        - generic [ref=e187]: ↑
+        - text: Back to home
+      - region [ref=e192]:
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - generic [ref=e195]: A personal atlas
+            - generic [ref=e196]: Four cities / Two shores / One ocean
+          - generic [ref=e197]:
+            - heading [level=2] [ref=e198]:
+              - emphasis [ref=e199]: poem of
+              - strong [ref=e200]: city
+            - generic [ref=e201]: Follow the crossing ↓
+        - generic [ref=e202]:
+          - generic [ref=e203]:
+            - generic [ref=e204]:
+              - generic [ref=e205]: 01 / The familiar shore
+              - paragraph [ref=e206]: China中国
+            - article [ref=e207]:
+              - generic [ref=e208]:
+                - generic [ref=e209]: 01 / Xinjiang, China
+                - generic [ref=e210]: –2018
+              - generic [ref=e211]:
+                - heading [level=3] [ref=e212]: Korla
+                - generic [ref=e213]: 库尔勒
+              - figure [ref=e214]:
+                - generic [ref=e246]: Earth
+              - paragraph [ref=e247]: An oasis at the edge of the desert.
+              - paragraph [ref=e248]: Sand dunes meet a green riverbank. Beyond the poplars, a modern city rises into the wide Xinjiang sky.
+            - article [ref=e249]:
+              - generic [ref=e250]:
+                - generic [ref=e251]: 02 / Beijing, China
+                - generic [ref=e252]: 2018–2022
+              - generic [ref=e253]:
+                - heading [level=3] [ref=e254]: Beijing
+                - generic [ref=e255]: 北京
+              - figure [ref=e256]:
+                - generic [ref=e265]: Fire
+              - paragraph [ref=e266]: Four years in the capital.
+              - paragraph [ref=e267]: Undergrad among hutongs and ring roads, where old courtyards sit beside the new city.
+          - generic [ref=e285]:
+            - generic [ref=e286]:
+              - generic [ref=e287]: 02 / A widening horizon
+              - paragraph [ref=e288]: United States
+            - article [ref=e289]:
+              - generic [ref=e290]:
+                - generic [ref=e291]: 03 / California, USA
+                - generic [ref=e292]: "2022"
+              - heading [level=3] [ref=e294]: Berkeley
+              - figure [ref=e295]:
+                - generic [ref=e310]: Wood
+              - paragraph [ref=e311]: Big ideas, with a view of the Bay.
+              - paragraph [ref=e312]: An exchange semester of fog on the hills, the Campanile above campus, and the Bay below.
+            - article [ref=e313]:
+              - generic [ref=e314]:
+                - generic [ref=e315]: 04 / New York, USA
+                - generic [ref=e316]: 2023–
+              - heading [level=3] [ref=e318]: New York
+              - figure [ref=e319]:
+                - generic [ref=e330]: Metal
+              - paragraph [ref=e331]: A new chapter at NYU.
+              - paragraph [ref=e332]: Graduate school in a city of steel and water, where every block moves a little faster.
+  - alert [ref=e333]

@@ -72,16 +72,6 @@ const Header = ({
           />
         </Link>
 
-        {night && <div className="order-last col-span-2 sm:order-none sm:border-l sm:border-transparent sm:pl-16">
-          <h2
-            className="font-display text-base font-semibold"
-            style={{ color: invert && !night ? "#000000" : undefined }}
-          >
-            Stay in touch
-          </h2>
-          <SocialMedia className="mt-4 gap-x-6 sm:mt-6 sm:gap-x-10" invert={!invert || night} />
-        </div>}
-
         {showControls && <div className="flex items-center gap-x-4" style={{ "--qiming-button-hover": "transparent" }}>
           <Button onClick={onToggle} invert={invert && !night} className="hidden h-9 items-center justify-center sm:inline-flex [&>span]:flex [&>span]:items-center [&>span]:justify-center" aria-expanded={expanded} aria-controls={panelId}>
             <span className="inline-flex items-center justify-center gap-2 leading-none"><DestinyWheel turning={expanded} small /> Articles</span>
@@ -282,11 +272,20 @@ const RootLayoutInner = ({ children, isHome, isBlog }) => {
               openRef.current?.focus({ preventScroll: true });
             }} />
           </div>
-          <Container className="pt-4">
-            <div className="mb-6 border-b border-white/20 pb-6">
-              <h2 className="font-display text-[clamp(40px,5.5vw,72px)] font-medium leading-none tracking-[-0.045em] text-[#f6efd9]">poem of <em className="font-serif font-normal italic text-[#efd7a5]">life</em></h2>
+          <Container>
+            <div className="flex flex-col">
+            <div className="grid items-center gap-8 py-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-4">
+              <h2 className="whitespace-nowrap font-display text-[clamp(40px,5vw,76px)] font-medium leading-none tracking-[-0.06em]">
+                <span className="bg-gradient-to-b from-[#fbf3dc] to-[#e8d3a3] bg-clip-text text-transparent">poem of </span>
+                <em className="bg-gradient-to-b from-[#f2d9a0] to-[#c9a865] bg-clip-text pr-[0.12em] font-serif font-normal italic tracking-[-0.03em] text-transparent">life</em>
+              </h2>
+              <ArticleList night />
             </div>
-            <ArticleList night />
+            <div className="flex flex-wrap items-center justify-between gap-6 pb-8 pt-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#f6efd9]/60">Stay in touch</p>
+              <SocialMedia circled invert className="gap-x-3 sm:gap-x-4" />
+            </div>
+            </div>
           </Container>
             </div>
           </div>

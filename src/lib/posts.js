@@ -10,7 +10,7 @@ export const posts = [
   },
   {
     slug: "i-hate-cs-i-thank-cs",
-    title: "Emotion and engineering",
+    title: "Emotion Engineering",
     category: "Learning & making",
     excerpt: "The tension between a discipline and what it makes possible.",
     paragraphs: [],
