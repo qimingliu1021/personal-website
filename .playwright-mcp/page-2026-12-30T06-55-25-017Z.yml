@@ -1,0 +1,92 @@
+- generic [ref=f10e1]:
+  - main [ref=f10e2]:
+    - generic [ref=f10e4]:
+      - generic [ref=f10e5]:
+        - link "Qiming Liu" [ref=f10e6] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f10e7]: A personal atlas/01
+      - heading [level=1] [ref=f10e9]:
+        - text: poem of
+        - emphasis [ref=f10e10]: life
+      - generic [ref=f10e11]:
+        - generic [ref=f10e12]:
+          - text: "01"
+          - generic [ref=f10e13]: ✦
+          - text: Writing
+        - generic [ref=f10e14]: 02Projects
+      - generic [ref=f10e16]:
+        - img:
+          - generic [ref=f10e17] [cursor=pointer]
+          - generic [ref=f10e26] [cursor=pointer]
+          - generic [ref=f10e47] [cursor=pointer]
+          - generic [ref=f10e54] [cursor=pointer]
+          - generic [ref=f10e61] [cursor=pointer]
+          - generic [ref=f10e68] [cursor=pointer]
+          - generic [ref=f10e81] [cursor=pointer]
+          - generic [ref=f10e88] [cursor=pointer]
+        - generic [ref=f10e108]: 917 ly
+        - generic [ref=f10e109]: 920 ly
+        - generic [ref=f10e110]: 323 ly
+        - generic [ref=f10e111]: 475 ly
+        - button "织女, the Weaver Girl (Vega). Read the story of 牛郎 and 织女" [ref=f10e112] [cursor=pointer]:
+          - generic [ref=f10e113]: 织女
+          - generic [ref=f10e114]: Vega/α Lyr
+          - generic [ref=f10e115]: 14.6 ly to 牛郎
+        - button "牛郎, the Cowherd (Altair). Read the story of 牛郎 and 织女" [ref=f10e116] [cursor=pointer]:
+          - generic [ref=f10e117]: 牛郎
+          - generic [ref=f10e118]: Altair/α Aql
+          - generic [ref=f10e119]: 14.6 ly to 织女
+        - generic [ref=f10e120]: Deneb
+        - generic [ref=f10e121]: Polaris
+        - link "Rasalhague/α Oph Emotion Engineering" [ref=f10e122] [cursor=pointer]:
+          - /url: /blog/i-hate-cs-i-thank-cs
+          - generic [ref=f10e123]: Rasalhague/α Oph
+          - generic [ref=f10e124]: Emotion Engineering
+        - link "Sheliak/β Lyr I Ching" [ref=f10e125] [cursor=pointer]:
+          - /url: /blog/i-ching
+          - generic [ref=f10e126]: Sheliak/β Lyr
+          - generic [ref=f10e127]: I Ching
+        - link "Mizar/ζ UMa The Matches" [ref=f10e128] [cursor=pointer]:
+          - /url: /blog/the-matches
+          - generic [ref=f10e129]: Mizar/ζ UMa
+          - generic [ref=f10e130]: The Matches
+        - link "Tarazed/γ Aql Pomu" [ref=f10e131] [cursor=pointer]:
+          - /url: https://pomu.io/
+          - generic [ref=f10e132]: Tarazed/γ Aql
+          - generic [ref=f10e133]: Pomu
+        - generic [ref=f10e134]:
+          - generic [ref=f10e135]: Markab/α Peg
+          - generic [ref=f10e136]: Yiverse
+        - link "Navi/γ Cas Naviya" [ref=f10e137] [cursor=pointer]:
+          - /url: https://naviya.tech
+          - generic [ref=f10e138]: Navi/γ Cas
+          - generic [ref=f10e139]: Naviya
+        - link "Sol III/you are here Earth — poem of city" [ref=f10e140] [cursor=pointer]:
+          - /url: /earth
+          - generic [ref=f10e141]: Sol III/you are here
+          - generic [ref=f10e142]:
+            - text: Earth
+            - emphasis [ref=f10e143]: — poem of city
+      - generic [ref=f10e144]: Galactic coordinates/b = 0°
+      - navigation "Worlds" [ref=f10e146]:
+        - list [ref=f10e147]:
+          - listitem [ref=f10e148]:
+            - link "OUTER UNIVERSE" [ref=f10e149] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f10e154]:
+            - generic [ref=f10e156]: MILKY WAY
+          - listitem [ref=f10e164]:
+            - link "EARTH" [ref=f10e166] [cursor=pointer]:
+              - /url: /earth
+    - dialog [ref=f10e175]:
+      - button "Close the story" [active] [ref=f10e176] [cursor=pointer]: ×
+      - paragraph [ref=f10e177]: 七夕/the seventh night of the seventh month
+      - heading [level=2] [ref=f10e178]:
+        - text: 牛郎
+        - emphasis [ref=f10e179]: "&"
+        - text: 织女
+      - paragraph [ref=f10e180]: The Cowherd and the Weaver Girl
+      - paragraph [ref=f10e181]: "织女 wove the clouds for heaven; 牛郎 herded cattle on earth. They met, fell in love and married, until the Queen Mother of the West drew her hairpin across the sky, and a river of stars rose between them: the Milky Way."
+      - paragraph [ref=f10e182]: Since then Vega and Altair have shone on opposite shores. Once a year, on the seventh night of the seventh month, every magpie in the world flies up to make a bridge, and the two cross the river to meet.
+      - paragraph [ref=f10e183]: I write on her shore. I build on his.
+  - alert [ref=f10e173]

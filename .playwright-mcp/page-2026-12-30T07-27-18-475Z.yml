@@ -1,0 +1,94 @@
+- generic [active] [ref=f34e1]:
+  - main [ref=f34e2]:
+    - generic [ref=f34e4]:
+      - generic [ref=f34e5]:
+        - link "Qiming Liu" [ref=f34e6] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f34e7]: A personal atlas/01
+      - heading [level=1] [ref=f34e9]:
+        - text: poem of
+        - emphasis [ref=f34e10]: life
+      - generic [ref=f34e11]:
+        - generic [ref=f34e12]:
+          - text: "01"
+          - generic [ref=f34e13]: ✦
+          - text: Writing
+        - generic [ref=f34e14]: 02Projects
+      - generic [ref=f34e16]:
+        - img:
+          - generic [ref=f34e17] [cursor=pointer]
+          - generic [ref=f34e26] [cursor=pointer]
+          - generic [ref=f34e47] [cursor=pointer]
+          - generic [ref=f34e54] [cursor=pointer]
+          - generic [ref=f34e61] [cursor=pointer]
+          - generic [ref=f34e68] [cursor=pointer]
+          - generic [ref=f34e81] [cursor=pointer]
+          - generic [ref=f34e88] [cursor=pointer]
+        - generic: 14.6 light years
+        - generic [ref=f34e108]: 917 ly
+        - generic [ref=f34e109]: 920 ly
+        - generic [ref=f34e110]: 323 ly
+        - generic [ref=f34e111]: 475 ly
+        - button "织女, the Weaver Girl (Vega). Read the story of 牛郎 and 织女" [ref=f34e112] [cursor=pointer]:
+          - generic [ref=f34e113]: 织女
+          - generic [ref=f34e114]: Vega/α Lyr
+          - generic [ref=f34e115]: 14.6 ly to 牛郎
+        - button "牛郎, the Cowherd (Altair). Read the story of 牛郎 and 织女" [ref=f34e116] [cursor=pointer]:
+          - generic [ref=f34e117]: 牛郎
+          - generic [ref=f34e118]: Altair/α Aql
+          - generic [ref=f34e119]: 14.6 ly to 织女
+        - generic [ref=f34e120]: Deneb
+        - generic [ref=f34e121]: Polaris
+        - link "Rasalhague/α Oph Emotion Engineering" [ref=f34e122] [cursor=pointer]:
+          - /url: /blog/i-hate-cs-i-thank-cs
+          - generic [ref=f34e123]: Rasalhague/α Oph
+          - generic [ref=f34e124]: Emotion Engineering
+        - link "Sheliak/β Lyr I Ching" [ref=f34e125] [cursor=pointer]:
+          - /url: /blog/i-ching
+          - generic [ref=f34e126]: Sheliak/β Lyr
+          - generic [ref=f34e127]: I Ching
+        - link "Mizar/ζ UMa The Matches" [ref=f34e128] [cursor=pointer]:
+          - /url: /blog/the-matches
+          - generic [ref=f34e129]: Mizar/ζ UMa
+          - generic [ref=f34e130]: The Matches
+        - link "Tarazed/γ Aql·5/2024–5/2025 Pomu" [ref=f34e131] [cursor=pointer]:
+          - /url: https://pomu.io/
+          - generic [ref=f34e132]:
+            - text: Tarazed/γ Aql
+            - generic [ref=f34e133]:
+              - text: ·
+              - time [ref=f34e134]: 5/2024–5/2025
+          - generic [ref=f34e135]: Pomu
+        - generic [ref=f34e136]:
+          - generic [ref=f34e137]:
+            - text: Markab/α Peg
+            - generic [ref=f34e138]:
+              - text: ·
+              - time [ref=f34e139]: 6/2025–11/2025
+          - generic [ref=f34e140]: Yiverse
+        - link "Navi/γ Cas·11/2025–present Naviya" [ref=f34e141] [cursor=pointer]:
+          - /url: https://naviya.tech
+          - generic [ref=f34e142]:
+            - text: Navi/γ Cas
+            - generic [ref=f34e143]:
+              - text: ·
+              - time [ref=f34e144]: 11/2025–present
+          - generic [ref=f34e145]: Naviya
+        - link "Sol III/you are here Earth — poem of city" [ref=f34e146] [cursor=pointer]:
+          - /url: /earth
+          - generic [ref=f34e147]: Sol III/you are here
+          - generic [ref=f34e148]:
+            - text: Earth
+            - emphasis [ref=f34e149]: — poem of city
+      - generic [ref=f34e150]: Galactic coordinates/b = 0°
+      - navigation "Worlds" [ref=f34e152]:
+        - list [ref=f34e153]:
+          - listitem [ref=f34e154]:
+            - link "OUTER UNIVERSE" [ref=f34e155] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f34e160]:
+            - generic [ref=f34e162]: MILKY WAY
+          - listitem [ref=f34e170]:
+            - link "EARTH" [ref=f34e172] [cursor=pointer]:
+              - /url: /earth
+  - alert [ref=f34e179]

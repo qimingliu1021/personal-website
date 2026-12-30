@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import Image from "next/image";
 import SilverRiver from "./SilverRiver";
 import ScaleNav from "./ScaleNav";
 import { WORLD_COLORS, WorldLink } from "./WorldTransition";
@@ -17,29 +18,29 @@ const bodies = [
   { id: "emotion", kind: "writing", title: post("i-hate-cs-i-thank-cs").title, href: "/blog/i-hate-cs-i-thank-cs", star: "Rasalhague", designation: "α Oph", size: 0.85, ts: 2.9 },
   { id: "iching", kind: "writing", title: post("i-ching").title, href: "/blog/i-ching", star: "Sheliak", designation: "β Lyr", size: 1.3, ts: 3.6 },
   { id: "matches", kind: "writing", title: post("the-matches").title, href: "/blog/the-matches", star: "Mizar", designation: "ζ UMa", size: 0.95, ts: 3.1 },
-  { id: "pomu", kind: "project", title: "Pomu", href: "https://pomu.io/", star: "Tarazed", designation: "γ Aql", size: 1, ts: 3.9 },
-  { id: "yiverse", kind: "project", title: "Yiverse", href: null, star: "Markab", designation: "α Peg", size: 1, ts: 3.6 },
-  { id: "naviya", kind: "project", title: "Naviya", href: "https://naviya.tech", star: "Navi", designation: "γ Cas", size: 1.05, ts: 4.2 },
+  { id: "pomu", kind: "project", title: "Pomu", href: "https://pomu.io/", star: "Tarazed", designation: "γ Aql", time: "5/2024–5/2025", size: 1, ts: 3.9 },
+  { id: "yiverse", kind: "project", title: "Yiverse", href: null, star: "Markab", designation: "α Peg", time: "6/2025–11/2025", size: 1, ts: 3.6 },
+  { id: "naviya", kind: "project", title: "Naviya", href: "https://naviya.tech", star: "Navi", designation: "γ Cas", time: "11/2025–present", size: 1.05, ts: 4.2 },
 ];
 
 // Real distances between neighbouring stars, in light years, worked out from
 // each star's catalogue position and distance from Earth.
 const LY = { "emotion-iching": "917", "iching-matches": "920", "pomu-yiverse": "323", "yiverse-naviya": "475" };
 
-// Two compositions of the same sky. `star` is the body's position, `label` is
-// where its connector ends, `side` is which way the label reads.
+// Two compositions of the same sky. `star` is the body's position, `side` is
+// which way its name reads (the name sits right beside the star).
 const layouts = {
   wide: {
     w: 964, h: 800, k: 1,
     bodies: {
-      emotion: { star: [351, 86], label: [322, 93], side: "left" },
-      iching: { star: [372, 272], label: [298, 290], side: "left" },
-      matches: { star: [121, 541], label: [172, 526], side: "right" },
-      pomu: { star: [538, 155], label: [632, 149], side: "right" },
-      yiverse: { star: [722, 396], label: [764, 412], side: "right" },
-      naviya: { star: [498, 603], label: [632, 613], side: "right" },
+      emotion: { star: [351, 86], side: "left" },
+      iching: { star: [372, 272], side: "left" },
+      matches: { star: [121, 541], side: "right" },
+      pomu: { star: [538, 155], side: "right" },
+      yiverse: { star: [722, 396], side: "right" },
+      naviya: { star: [498, 603], side: "right" },
     },
-    earth: { at: [606, 738], r: 13, label: [632, 738] },
+    earth: { at: [606, 738], r: 13 },
     deneb: [473, 371],
     polaris: [328, 601],
     lines: [
@@ -59,18 +60,20 @@ const layouts = {
     ],
     // 织女 and 牛郎: star, and where the label hangs from.
     pair: { zhinu: { star: [56, 214], label: [56, 238], side: "below" }, niulang: { star: [908, 214], label: [908, 238], side: "below" } },
+    // How far the magpie bridge arcs away from the straight line between them.
+    bridgeLift: -26,
   },
   narrow: {
     w: 400, h: 1000, k: 1.9,
     bodies: {
-      emotion: { star: [34, 140], label: [54, 140], side: "right" },
-      pomu: { star: [364, 236], label: [342, 236], side: "left" },
-      iching: { star: [38, 338], label: [64, 338], side: "right" },
-      yiverse: { star: [360, 482], label: [338, 482], side: "left" },
-      matches: { star: [44, 640], label: [68, 625], side: "right" },
-      naviya: { star: [352, 744], label: [328, 744], side: "left" },
+      emotion: { star: [34, 140], side: "right" },
+      pomu: { star: [364, 236], side: "left" },
+      iching: { star: [38, 338], side: "right" },
+      yiverse: { star: [360, 482], side: "left" },
+      matches: { star: [44, 640], side: "right" },
+      naviya: { star: [352, 744], side: "left" },
     },
-    earth: { at: [196, 900], r: 12, label: [218, 900] },
+    earth: { at: [150, 900], r: 12 },
     deneb: [206, 410],
     polaris: null,
     lines: [
@@ -88,6 +91,7 @@ const layouts = {
       ["yiverse", "naviya", [346, 650], "left"],
     ],
     pair: { zhinu: { star: [26, 38], label: [48, 38], side: "right" }, niulang: { star: [374, 38], label: [352, 38], side: "left" } },
+    bridgeLift: 110,
   },
 };
 
@@ -106,24 +110,48 @@ function starPath(R) {
   return `M0 ${-R} Q${r} ${-r} ${R} 0 Q${r} ${r} 0 ${R} Q${-r} ${r} ${-R} 0 Q${-r} ${-r} 0 ${-R}Z`;
 }
 
-function Star({ x, y, size, tone, sky, active, onEnter, onLeave, onClick, innerRef }) {
+function Star({ x, y, size, tone, sky, active, onEnter, onLeave, onClick, innerRef, flare = false }) {
   const R = 11 * size;
   return (
     <g
       ref={innerRef}
       transform={`translate(${x} ${y})`}
-      className={clsx(styles.star, styles[tone], active && styles.active, onClick && styles.clickable)}
+      className={clsx(styles.star, styles[tone], active && styles.active, onClick && styles.clickable, flare && styles.loverStar)}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       onClick={onClick}
+      data-lovers={flare || undefined}
     >
       <circle r={R * 2.2} fill={`url(#glow-${tone}-${sky})`} className={styles.glow} />
+      {flare && <><circle r={R * 1.1} className={styles.flare} /><circle r={R * 1.1} className={clsx(styles.flare, styles.flareLate)} /></>}
       <g className={styles.twinkle}>
         <path d={starPath(R)} className={styles.rays} />
         <path d={starPath(R * 0.55)} transform="rotate(45)" className={styles.raysThin} />
         <circle r={R * 0.16} className={styles.core} />
       </g>
       {onClick && <circle r={R * 1.8} fill="transparent" />}
+    </g>
+  );
+}
+
+// Two threads of light reach for each other across the river. When they meet,
+// the magpies gather into a bridge between them.
+function Bridge({ a, b, lift, state }) {
+  const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + lift];
+  const m = [(a[0] + 2 * c[0] + b[0]) / 4, (a[1] + 2 * c[1] + b[1]) / 4];
+  const half = (p) => `M${p[0]} ${p[1]} Q${(p[0] + c[0]) / 2} ${(p[1] + c[1]) / 2} ${m[0]} ${m[1]}`;
+  const at = (t) => [0, 1].map((k) => (1 - t) ** 2 * a[k] + 2 * (1 - t) * t * c[k] + t * t * b[k]);
+  const birds = Array.from({ length: 17 }, (_, i) => (i + 1) / 18);
+  return (
+    <g className={clsx(styles.bridge, styles[state])}>
+      <path d={half(a)} pathLength="1" className={clsx(styles.thread, styles.writing)} />
+      <path d={half(b)} pathLength="1" className={clsx(styles.thread, styles.project)} />
+      {birds.map((t) => {
+        const [x, y] = at(t);
+        const edge = Math.min(t, 1 - t);
+        return <path key={t} d="M-3.6 -1.3Q-1.6 -0.6 0 1Q1.6 -0.6 3.6 -1.3" transform={`translate(${x} ${y})`} className={styles.magpie} style={{ "--d": `${1 + edge * 1.6}s` }} />;
+      })}
+      <circle cx={m[0]} cy={m[1]} r="3" className={styles.spark} />
     </g>
   );
 }
@@ -155,16 +183,26 @@ function Earth({ x, y, r, sky, active, onEnter, onLeave, onClick, innerRef }) {
   );
 }
 
-function Sky({ layout, name }) {
+function Sky({ layout, name, story, onStory, onClose, onReach }) {
   const [hover, setHover] = useState(null);
+  const reaching = hover === "zhinu" || hover === "niulang";
+  useEffect(() => { onReach?.(reaching); }, [reaching, onReach]);
   const refs = useRef({});
   const earthRef = useRef(null);
   const earthLinkRef = useRef(null);
   const { w, h } = layout;
   const pct = ([x, y]) => ({ "--x": (x / w) * 100, "--y": (y / h) * 100 });
+  // Names sit right beside their stars, no connector lines.
+  const beside = (b) => {
+    const { star, side } = layout.bodies[b.id];
+    return [star[0] + (side === "right" ? 1 : -1) * (11 * b.size + 7), star[1]];
+  };
+  const earthLabel = [layout.earth.at[0] + layout.earth.r * 1.75 + 6, layout.earth.at[1]];
+  const { zhinu, niulang } = layout.pair;
+  const meet = [(zhinu.star[0] + niulang.star[0]) / 2, (zhinu.star[1] + niulang.star[1]) / 2 + layout.bridgeLift / 2];
 
   return (
-    <div className={clsx(styles.sky, styles[name])} style={{ aspectRatio: `${w} / ${h}`, "--k": layout.k }}>
+    <div className={clsx(styles.sky, styles[name], story && styles.storyOpen)} style={{ aspectRatio: `${w} / ${h}`, "--k": layout.k }}>
       <svg className={styles.chart} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
         <defs>
           <radialGradient id={`glow-writing-${name}`}><stop offset="0" stopColor="#a9c6ff" stopOpacity=".55" /><stop offset="1" stopColor="#a9c6ff" stopOpacity="0" /></radialGradient>
@@ -189,18 +227,20 @@ function Sky({ layout, name }) {
             const ga = 20 * bodies.find((o) => o.id === a).size, gb = 20 * bodies.find((o) => o.id === b).size;
             return <line key={`${a}-${b}`} x1={x1 + ux * ga} y1={y1 + uy * ga} x2={x2 - ux * gb} y2={y2 - uy * gb} className={styles.span} />;
           })}
-          {bodies.map((b) => {
-            const { star, label, side } = layout.bodies[b.id];
-            const dir = side === "right" ? 1 : -1;
-            const gap = 13 * b.size;
-            return <line key={b.id} x1={star[0] + dir * gap} y1={star[1]} x2={label[0] - dir * 4} y2={label[1]} className={clsx(styles.connector, styles[b.kind], hover === b.id && styles.lit)} />;
-          })}
-          <line x1={layout.earth.at[0] + layout.earth.r * 1.9} y1={layout.earth.at[1]} x2={layout.earth.label[0] - 4} y2={layout.earth.label[1]} className={clsx(styles.connector, styles.earthLine, hover === "earth" && styles.lit)} />
         </g>
 
+        <Bridge a={layout.pair.zhinu.star} b={layout.pair.niulang.star} lift={layout.bridgeLift} state={story ? "met" : reaching ? "reach" : "idle"} />
         {pair.map((p) => {
           const [x, y] = layout.pair[p.id].star;
-          return <Star key={p.id} x={x} y={y} size={1.15} tone={p.tone} sky={name} />;
+          return (
+            <Star
+              key={p.id} x={x} y={y} size={1.15} tone={p.tone} sky={name} flare
+              active={reaching || story}
+              onEnter={() => setHover(p.id)}
+              onLeave={() => setHover(null)}
+              onClick={onStory}
+            />
+          );
         })}
 
         <Star x={layout.deneb[0]} y={layout.deneb[1]} size={0.9} tone="project" sky={name} />
@@ -234,6 +274,11 @@ function Sky({ layout, name }) {
         />
       </svg>
 
+      <span className={clsx(styles.meetDistance, story && styles.shown)} style={pct(meet)} aria-hidden={!story}>
+        14.6 light years
+      </span>
+      {story && <StoryCard onClose={onClose} at={pct(meet)} id={`qixi-title-${name}`} />}
+
       {layout.spans.map(([a, b, at, side]) => (
         <span key={`${a}-${b}`} className={clsx(styles.minorLabel, styles.distance, side === "left" && styles.toLeft)} style={pct(at)} aria-hidden="true">
           {LY[`${a}-${b}`]} ly
@@ -242,20 +287,37 @@ function Sky({ layout, name }) {
       {pair.map((p) => {
         const { label, side } = layout.pair[p.id];
         return (
-          <span key={p.id} className={clsx(styles.lover, styles[p.tone], styles[side])} style={pct(label)} title={`${p.name}, the ${p.gloss}`}>
+          <button
+            key={p.id}
+            type="button"
+            aria-haspopup="dialog"
+            data-lovers
+            aria-label={`${p.name}, the ${p.gloss} (${p.star}). Read the story of 牛郎 and 织女`}
+            className={clsx(styles.lover, styles[p.tone], styles[side], (reaching || story) && styles.lit)}
+            style={pct(label)}
+            onClick={onStory}
+            onMouseEnter={() => setHover(p.id)}
+            onMouseLeave={() => setHover(null)}
+            onFocus={() => setHover(p.id)}
+            onBlur={() => setHover(null)}
+          >
             <span className={styles.loverName} lang="zh">{p.name}</span>
             <span className={styles.meta}>{p.star}<i>/</i><span className={styles.greek}>{p.designation.slice(0, 1)}</span>{p.designation.slice(1)}</span>
             <span className={styles.loverApart}>14.6 ly to <span lang="zh">{p.other}</span></span>
-          </span>
+          </button>
         );
       })}
       <span className={clsx(styles.minorLabel, styles.toLeft)} style={pct([layout.deneb[0] - 22, layout.deneb[1]])} aria-hidden="true">Deneb</span>
       {layout.polaris && <span className={clsx(styles.minorLabel, styles.toLeft)} style={pct([layout.polaris[0] - 14, layout.polaris[1]])} aria-hidden="true">Polaris</span>}
 
       {bodies.map((b, i) => {
-        const { label, side } = layout.bodies[b.id];
+        const { side } = layout.bodies[b.id];
+        const label = beside(b);
         const content = <>
-          <span className={styles.meta}>{b.star}<i>/</i><span className={styles.greek}>{b.designation.slice(0, 1)}</span>{b.designation.slice(1)}</span>
+          <span className={styles.meta}>
+            {b.star}<i>/</i><span className={styles.greek}>{b.designation.slice(0, 1)}</span>{b.designation.slice(1)}
+            {b.time && <span className={styles.time}><i>·</i><time>{b.time}</time></span>}
+          </span>
           <span className={styles.title}>{b.title}</span>
         </>;
         const common = {
@@ -283,7 +345,7 @@ function Sky({ layout, name }) {
         color="#2f5f93"
         toColor={WORLD_COLORS.earth}
         className={clsx(styles.label, styles.earthLabel, styles.toRight, hover === "earth" && styles.lit)}
-        style={{ ...pct(layout.earth.label), "--ts": 2.4, "--i": 6 }}
+        style={{ ...pct(earthLabel), "--ts": 2.4, "--i": 6 }}
         onMouseEnter={() => setHover("earth")}
         onMouseLeave={() => setHover(null)}
         onFocus={() => setHover("earth")}
@@ -296,9 +358,60 @@ function Sky({ layout, name }) {
   );
 }
 
+// Opens just under the bridge, where the two meet.
+function StoryCard({ onClose, at, id }) {
+  const card = useRef(null);
+  const close = useRef(null);
+  useEffect(() => {
+    const opener = document.activeElement;
+    close.current?.focus({ preventScroll: true });
+    const onKey = (event) => { if (event.key === "Escape") onClose(); };
+    const onPointer = (event) => {
+      if (!card.current?.offsetParent) return;
+      if (card.current.contains(event.target) || event.target.closest?.("[data-lovers]")) return;
+      onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, [onClose]);
+  return (
+    <aside ref={card} role="dialog" aria-labelledby={id} className={styles.story} style={at}>
+      <button ref={close} type="button" onClick={onClose} className={styles.storyClose} aria-label="Close the story">×</button>
+      <p className={styles.storyMeta}>Qixi<i>/</i>7th night of the 7th month</p>
+      <h2 id={id} className={styles.storyTitle}>The Cowherd and the Weaver Girl</h2>
+      <p>
+        The Weaver Girl wove the clouds for heaven; the Cowherd herded cattle on earth. They met, fell in love and married,
+        until the Queen Mother of the West drew her hairpin across the sky, and a river of stars rose between them: the Milky Way.
+      </p>
+      <p>
+        Since then Vega and Altair have shone on opposite shores. Once a year, on the seventh night of the seventh month,
+        every magpie in the world flies up to make a bridge, and the two cross the river to meet.
+      </p>
+    </aside>
+  );
+}
+
 export default function MilkyWay() {
+  const [story, setStory] = useState(false);
+  const [reaching, setReaching] = useState(false);
+  const openStory = () => setStory(true);
+  const closeStory = useRef(() => setStory(false)).current;
   return (
     <main className={styles.page}>
+      {/* The Weaver Girl and the Cowherd, barely there behind their stars. */}
+      <div className={clsx(styles.figures, reaching && styles.reaching, story && styles.together)} aria-hidden="true">
+        <div className={clsx(styles.figure, styles.zhinuFigure)}>
+          <Image src="/lovers/zhinu.webp" alt="" fill sizes="45vw" />
+        </div>
+        <div className={clsx(styles.figure, styles.niulangFigure)}>
+          <Image src="/lovers/niulang.webp" alt="" fill sizes="45vw" />
+        </div>
+      </div>
       <SilverRiver className={styles.river} />
       <div className={styles.frame}>
         <header className={styles.topbar}>
@@ -315,8 +428,8 @@ export default function MilkyWay() {
           <span className={styles.projectsShore}>02<b aria-hidden="true" />Projects</span>
         </div>
 
-        <Sky layout={layouts.wide} name="wide" />
-        <Sky layout={layouts.narrow} name="narrow" />
+        <Sky layout={layouts.wide} name="wide" story={story} onStory={openStory} onClose={closeStory} onReach={setReaching} />
+        <Sky layout={layouts.narrow} name="narrow" story={story} onStory={openStory} onClose={closeStory} onReach={setReaching} />
 
         <footer className={styles.footer}>
           <span>Galactic coordinates<i>/</i><span className={styles.greek}>b = 0°</span></span>

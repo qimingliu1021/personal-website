@@ -18,6 +18,48 @@
   animation: fadeIn 2.2s ease-out both;
 }
 
+/* 织女 and 牛郎 as dim figures filling the space either side of the river.
+   They sit beneath the star canvas, so the universe stays in front. */
+.figures {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  animation: figuresIn 3s 0.8s ease-out backwards;
+}
+.figure {
+  position: absolute;
+  top: 4%;
+  bottom: -2%;
+  opacity: 0.085;
+  transform: scale(1.55);
+  transition: opacity 1.4s ease, transform 2.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 5%, transparent 88%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 44%, #000 5%, transparent 88%);
+}
+.figure img { object-fit: contain; }
+/* Blurred, with a wide glow that follows each outline, so they read as light, not pictures. */
+.zhinuFigure {
+  left: 0;
+  right: calc(50% + 150px);
+  transform-origin: 80% 45%;
+  filter: grayscale(1) sepia(0.5) hue-rotate(185deg) saturate(1.2) brightness(0.72) blur(11px)
+    drop-shadow(0 0 50px rgb(150 185 255 / 0.7)) drop-shadow(0 0 130px rgb(120 160 240 / 0.5));
+}
+.zhinuFigure img { object-position: right center; }
+.niulangFigure {
+  left: calc(50% + 150px);
+  right: 0;
+  transform-origin: 20% 45%;
+  filter: grayscale(1) sepia(0.7) saturate(1.1) brightness(0.9) contrast(0.75) blur(7px)
+    drop-shadow(0 0 40px rgb(245 195 120 / 0.85)) drop-shadow(0 0 110px rgb(230 170 90 / 0.6));
+}
+.niulangFigure img { object-position: left center; }
+.reaching .figure { opacity: 0.11; }
+.together .figure { opacity: 0.14; }
+.together .zhinuFigure { transform: translateX(24px) scale(1.55); }
+.together .niulangFigure { transform: translateX(-24px) scale(1.55); }
+
 .frame {
   position: relative;
   max-width: 1060px;
@@ -183,7 +225,7 @@
 
 /* Labels */
 .label {
-  --t: calc(var(--ts) * var(--k) * 1cqw);
+  --t: calc(var(--ts) * var(--k) * 0.7cqw);
   position: absolute;
   top: calc(var(--y) * 1% + var(--t) * 0.62);
   display: flex;
@@ -197,13 +239,16 @@
 .toLeft { right: calc(100% - var(--x) * 1%); align-items: flex-end; text-align: right; }
 
 .meta {
-  margin-bottom: 0.5em;
-  font-size: max(8px, calc(1.02cqw * var(--k)));
+  margin-bottom: 0.25em;
+  font-size: max(9px, calc(1.02cqw * var(--k)));
   letter-spacing: 0.24em;
   color: rgb(220 226 238 / 0.7);
 }
 .page .greek { text-transform: none; }
 .project .meta { color: var(--gold); }
+/* Project dates: a quiet hint on the same line, never a line of their own. */
+.time { text-transform: none; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.88); }
+.time i { margin: 0 0.8em; }
 .earthLabel .meta { color: #9cc0ec; }
 
 .title {
@@ -282,6 +327,128 @@
 .lover.writing .loverName { color: #c4d8ff; }
 .lover.project .loverName { color: #f3c785; }
 .lover.project .meta { color: var(--gold); }
+button.lover { cursor: pointer; outline: none; }
+.lover .loverName { transition: text-shadow 0.5s, letter-spacing 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lover.lit .loverName { text-shadow: 0 0 10px currentColor, 0 0 26px currentColor; }
+.lover:focus-visible .loverName { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+/* Lightning: the pair flash, then keep breathing out rings while they reach. */
+.loverStar.active .glow { animation: lightning 0.9s ease-out forwards; }
+.flare {
+  fill: none;
+  stroke: rgb(255 238 205 / 0.85);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+.star.writing .flare { stroke: rgb(207 224 255 / 0.9); }
+.loverStar.active .flare { animation: flare 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.loverStar.active .flareLate { animation-delay: 1.2s; }
+
+/* The bridge across the river. */
+.chart .bridge, .chart .bridge * { pointer-events: none; }
+.thread {
+  fill: none;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.8s;
+}
+.thread.writing { stroke: #cfe0ff; }
+.thread.project { stroke: #f5c983; }
+.reach .thread { stroke-dashoffset: 0.68; }
+.met .thread { stroke-dashoffset: 0; opacity: 0.45; transition-delay: 0s, 1.4s; }
+.magpie {
+  fill: none;
+  stroke: #f4ead4;
+  stroke-width: 1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.met .magpie { opacity: 0.9; transition: opacity 0.7s var(--d); }
+.spark { fill: #fff4dc; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.met .spark { animation: meet 2.6s 1.05s ease-out infinite; }
+
+/* The distance between them, shown once they meet. */
+.meetDistance {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  translate: -50% calc(-100% - 12px);
+  font-family: var(--font-mono);
+  font-size: max(9px, calc(0.95cqw * var(--k) * 0.8));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffe2ae;
+  text-shadow: 0 0 8px #0f1a2d, 0 0 16px #0f1a2d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.meetDistance.shown { opacity: 1; transition: opacity 0.8s 1.1s; }
+.distance { transition: opacity 0.5s; }
+.storyOpen .distance { opacity: 0 !important; }
+.lover .meta, .loverApart { transition: opacity 0.5s; }
+.storyOpen.narrow .lover .meta, .storyOpen.narrow .loverApart { opacity: 0; }
+
+/* The story card, hung just under the bridge. */
+.story {
+  position: absolute;
+  z-index: 20;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1% + 26px);
+  width: min(420px, 100%);
+  translate: -50% 0;
+  padding: 22px 26px 20px;
+  border: 1px solid rgb(223 176 108 / 0.3);
+  background: rgb(13 21 38 / 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  animation: cardIn 0.9s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.storyClose {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 1;
+  color: rgb(239 230 210 / 0.6);
+  transition: color 0.3s, transform 0.4s;
+}
+.storyClose:hover, .storyClose:focus-visible { color: var(--ivory); transform: rotate(90deg); outline: none; }
+.storyMeta {
+  padding-right: 28px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.storyMeta i { font-style: normal; margin: 0 1em; opacity: 0.6; }
+.storyTitle {
+  margin-top: 10px;
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #f4ebd7;
+}
+.story > p:not(.storyMeta) {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgb(239 230 210 / 0.82);
+}
 
 /* Footer */
 .footer {
@@ -309,18 +476,38 @@
   .footer { flex-direction: column; gap: 6px; }
   .footer span { white-space: nowrap; }
   .wide { display: none; }
+  .figures { display: none; }
+  .story { padding: 18px 18px 16px; }
+  .storyTitle { font-size: 22px; }
   .narrow { display: block; }
 }
 
 @keyframes fadeIn { from { opacity: 0; } }
+@keyframes figuresIn { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes labelIn { from { opacity: 0; filter: blur(4px); } }
 @keyframes starIn { from { opacity: 0; transform: scale(0.2) rotate(-45deg); } }
 @keyframes twinkle { 50% { opacity: 0.15; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes drift { to { transform: translateX(-40px); } }
+@keyframes lightning {
+  0% { opacity: 0.75; transform: scale(1); }
+  10% { opacity: 1; transform: scale(1.8); }
+  20% { opacity: 0.45; transform: scale(1.3); }
+  32% { opacity: 1; transform: scale(1.65); }
+  100% { opacity: 1; transform: scale(1.55); }
+}
+@keyframes flare { from { opacity: 0.85; transform: scale(1); } to { opacity: 0; transform: scale(3.6); } }
+@keyframes meet { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 1; transform: scale(1.6); } 100% { opacity: 0; transform: scale(4); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .river, .heading, .shores, .label, .minorLabel, .lover, .lines polyline, .lines line, .star .twinkle { animation-duration: 0.01s; animation-delay: 0s; }
-  .sparkle, .earthOrbit, .earthSpin { animation: none; }
+  .sparkle, .earthOrbit, .earthSpin, .flare, .spark, .figures { animation: none; }
+  .figure { transition: opacity 0.3s; }
+  .together .zhinuFigure, .together .niulangFigure { transform: scale(1.55); }
+  .loverStar.active .glow { animation: none; transform: scale(1.35); }
+  .thread, .magpie { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .story { animation-duration: 0.2s; animation-delay: 0s; }
+  .meetDistance.shown { transition-delay: 0s; }
 }

@@ -1,0 +1,92 @@
+- main [ref=f30e2]:
+  - generic [ref=f30e4]:
+    - generic [ref=f30e5]:
+      - link "Qiming Liu" [ref=f30e6] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f30e7]: A personal atlas/01
+    - heading [level=1] [ref=f30e9]:
+      - text: poem of
+      - emphasis [ref=f30e10]: life
+    - generic [ref=f30e11]:
+      - generic [ref=f30e12]:
+        - text: "01"
+        - generic [ref=f30e13]: ✦
+        - text: Writing
+      - generic [ref=f30e14]: 02Projects
+    - generic [ref=f30e16]:
+      - img:
+        - generic [ref=f30e17] [cursor=pointer]
+        - generic [ref=f30e26] [cursor=pointer]
+        - generic [ref=f30e47] [cursor=pointer]
+        - generic [ref=f30e54] [cursor=pointer]
+        - generic [ref=f30e61] [cursor=pointer]
+        - generic [ref=f30e68] [cursor=pointer]
+        - generic [ref=f30e81] [cursor=pointer]
+        - generic [ref=f30e88] [cursor=pointer]
+      - generic: 14.6 light years
+      - generic [ref=f30e108]: 917 ly
+      - generic [ref=f30e109]: 920 ly
+      - generic [ref=f30e110]: 323 ly
+      - generic [ref=f30e111]: 475 ly
+      - button "织女, the Weaver Girl (Vega). Read the story of 牛郎 and 织女" [ref=f30e112] [cursor=pointer]:
+        - generic [ref=f30e113]: 织女
+        - generic [ref=f30e114]: Vega/α Lyr
+        - generic [ref=f30e115]: 14.6 ly to 牛郎
+      - button "牛郎, the Cowherd (Altair). Read the story of 牛郎 and 织女" [ref=f30e116] [cursor=pointer]:
+        - generic [ref=f30e117]: 牛郎
+        - generic [ref=f30e118]: Altair/α Aql
+        - generic [ref=f30e119]: 14.6 ly to 织女
+      - generic [ref=f30e120]: Deneb
+      - generic [ref=f30e121]: Polaris
+      - link "Rasalhague/α Oph Emotion Engineering" [ref=f30e122] [cursor=pointer]:
+        - /url: /blog/i-hate-cs-i-thank-cs
+        - generic [ref=f30e123]: Rasalhague/α Oph
+        - generic [ref=f30e124]: Emotion Engineering
+      - link "Sheliak/β Lyr I Ching" [ref=f30e125] [cursor=pointer]:
+        - /url: /blog/i-ching
+        - generic [ref=f30e126]: Sheliak/β Lyr
+        - generic [ref=f30e127]: I Ching
+      - link "Mizar/ζ UMa The Matches" [ref=f30e128] [cursor=pointer]:
+        - /url: /blog/the-matches
+        - generic [ref=f30e129]: Mizar/ζ UMa
+        - generic [ref=f30e130]: The Matches
+      - link "Tarazed/γ Aql·5/2024–5/2025 Pomu" [ref=f30e131] [cursor=pointer]:
+        - /url: https://pomu.io/
+        - generic [ref=f30e132]:
+          - text: Tarazed/γ Aql
+          - generic [ref=f30e133]:
+            - text: ·
+            - time [ref=f30e134]: 5/2024–5/2025
+        - generic [ref=f30e135]: Pomu
+      - generic [ref=f30e136]:
+        - generic [ref=f30e137]:
+          - text: Markab/α Peg
+          - generic [ref=f30e138]:
+            - text: ·
+            - time [ref=f30e139]: 6/2025–11/2025
+        - generic [ref=f30e140]: Yiverse
+      - link "Navi/γ Cas·11/2025–present Naviya" [ref=f30e141] [cursor=pointer]:
+        - /url: https://naviya.tech
+        - generic [ref=f30e142]:
+          - text: Navi/γ Cas
+          - generic [ref=f30e143]:
+            - text: ·
+            - time [ref=f30e144]: 11/2025–present
+        - generic [ref=f30e145]: Naviya
+      - link "Sol III/you are here Earth — poem of city" [ref=f30e146] [cursor=pointer]:
+        - /url: /earth
+        - generic [ref=f30e147]: Sol III/you are here
+        - generic [ref=f30e148]:
+          - text: Earth
+          - emphasis [ref=f30e149]: — poem of city
+    - generic [ref=f30e150]: Galactic coordinates/b = 0°
+    - navigation "Worlds" [ref=f30e152]:
+      - list [ref=f30e153]:
+        - listitem [ref=f30e154]:
+          - link "OUTER UNIVERSE" [ref=f30e155] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f30e160]:
+          - generic [ref=f30e162]: MILKY WAY
+        - listitem [ref=f30e170]:
+          - link "EARTH" [ref=f30e172] [cursor=pointer]:
+            - /url: /earth
