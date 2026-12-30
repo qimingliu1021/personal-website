@@ -9,7 +9,7 @@ return (async () => {
     if (document.querySelector("[data-world-transition]")) throw new Error(`Transition overlay must clear on ${path}`);
   };
   if (location.pathname !== "/") throw new Error("Start on the homepage");
-  const gate = document.querySelector('a[href="/milky-way"][aria-label^="Enter the Milky Way"]');
+  const gate = document.querySelector('a[href="/milky-way"][aria-label*="Milky Way"]');
   if (!gate) throw new Error("Home must offer the porthole into the Milky Way");
   gate.click();
   await wait(300);
@@ -24,7 +24,7 @@ return (async () => {
   earth.click();
   await arrive("/earth");
   if (!document.getElementById("cities-heading")) throw new Error("Earth must show poem of city");
-  [...document.querySelectorAll('a[href="/milky-way"]')].find((a) => a.textContent.includes("Milky Way")).click();
+  [...document.querySelectorAll('a[href="/milky-way"]')].find((a) => a.textContent.includes("MILKY WAY")).click();
   await arrive("/milky-way");
   return { status: "PASS", viewport: innerWidth };
 })();

@@ -25,12 +25,10 @@ export default function HomePage() {
 
       <header className={styles.header}>
         <Image src={Signature} alt="Qiming" priority className={styles.signature} />
-        <a href="mailto:qiming1021@outlook.com" className={styles.contact}>Contact <span aria-hidden="true">↗</span></a>
       </header>
 
       <section className={styles.hero}>
         <h1>A developer dreaming<br />of being an <em>artist.</em></h1>
-        <p>From Korla to New York.</p>
       </section>
 
       <WorldLink
@@ -40,7 +38,7 @@ export default function HomePage() {
         color={WORLD_COLORS.sky}
         onClick={() => setDiving(true)}
         className={styles.gate}
-        aria-label="Enter the Milky Way: writing and projects"
+        aria-label="Come closer: the Milky Way, writing and projects"
       >
         <span className={styles.galaxy}>
           <span className={styles.tilt}>
@@ -57,7 +55,7 @@ export default function HomePage() {
         </svg>
         <span className={styles.label}>
           <span className={styles.labelMeta}>You are here</span>
-          <span className={styles.labelTitle}>Enter the Milky Way <span aria-hidden="true">↗</span></span>
+          <span className={styles.labelTitle}>come closer <span aria-hidden="true">↗</span></span>
         </span>
       </WorldLink>
 

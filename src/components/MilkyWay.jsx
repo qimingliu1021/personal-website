@@ -10,23 +10,27 @@ import styles from "./MilkyWay.module.css";
 
 const post = (slug) => posts.find((p) => p.slug === slug);
 
-// Writing sits on the Vega shore, building on the Altair shore, with the
-// Silver River (銀河) between them. Deneb marks the magpie bridge.
+// Writing sits on the Lyra shore, building on the Aquila shore, with the
+// Milky Way between them. Deneb marks the magpie bridge. Out on the far
+// edges stand 织女 (Vega) and 牛郎 (Altair) on their own: the two sides of me.
 const bodies = [
   { id: "emotion", kind: "writing", title: post("i-hate-cs-i-thank-cs").title, href: "/blog/i-hate-cs-i-thank-cs", star: "Rasalhague", designation: "α Oph", size: 0.85, ts: 2.9 },
-  { id: "iching", kind: "writing", title: post("i-ching").title, href: "/blog/i-ching", star: "Vega", designation: "α Lyr", size: 1.3, ts: 3.6 },
+  { id: "iching", kind: "writing", title: post("i-ching").title, href: "/blog/i-ching", star: "Sheliak", designation: "β Lyr", size: 1.3, ts: 3.6 },
   { id: "matches", kind: "writing", title: post("the-matches").title, href: "/blog/the-matches", star: "Mizar", designation: "ζ UMa", size: 0.95, ts: 3.1 },
-  { id: "pomu", kind: "project", title: "Pomu", href: "https://pomu.io/", star: "Altair", designation: "α Aql", size: 1, ts: 3.9 },
+  { id: "pomu", kind: "project", title: "Pomu", href: "https://pomu.io/", star: "Tarazed", designation: "γ Aql", size: 1, ts: 3.9 },
   { id: "yiverse", kind: "project", title: "Yiverse", href: null, star: "Markab", designation: "α Peg", size: 1, ts: 3.6 },
   { id: "naviya", kind: "project", title: "Naviya", href: "https://naviya.tech", star: "Navi", designation: "γ Cas", size: 1.05, ts: 4.2 },
 ];
+
+// Real distances between neighbouring stars, in light years, worked out from
+// each star's catalogue position and distance from Earth.
+const LY = { "emotion-iching": "917", "iching-matches": "920", "pomu-yiverse": "323", "yiverse-naviya": "475" };
 
 // Two compositions of the same sky. `star` is the body's position, `label` is
 // where its connector ends, `side` is which way the label reads.
 const layouts = {
   wide: {
     w: 964, h: 800, k: 1,
-    river: [484, 36],
     bodies: {
       emotion: { star: [351, 86], label: [322, 93], side: "left" },
       iching: { star: [372, 272], label: [298, 290], side: "left" },
@@ -46,10 +50,18 @@ const layouts = {
       [[100, 468], [113, 515], [121, 541], [124, 596], [133, 655], [122, 705], [161, 755], [183, 715], [133, 655]],
     ],
     dashed: [[[338, 601], [489, 603]]],
+    // [from, to, label point, label side]
+    spans: [
+      ["emotion", "iching", [370, 179], "right"],
+      ["iching", "matches", [254, 412], "right"],
+      ["pomu", "yiverse", [640, 280], "right"],
+      ["yiverse", "naviya", [602, 494], "left"],
+    ],
+    // 织女 and 牛郎: star, and where the label hangs from.
+    pair: { zhinu: { star: [56, 214], label: [56, 238], side: "below" }, niulang: { star: [908, 214], label: [908, 238], side: "below" } },
   },
   narrow: {
     w: 400, h: 1000, k: 1.9,
-    river: [200, 34],
     bodies: {
       emotion: { star: [34, 140], label: [54, 140], side: "right" },
       pomu: { star: [364, 236], label: [342, 236], side: "left" },
@@ -69,8 +81,22 @@ const layouts = {
       [[30, 575], [38, 610], [44, 640], [46, 690], [52, 730], [44, 765], [70, 800], [84, 775], [52, 730]],
     ],
     dashed: [],
+    spans: [
+      ["emotion", "iching", [48, 239], "right"],
+      ["iching", "matches", [54, 489], "right"],
+      ["pomu", "yiverse", [350, 359], "left"],
+      ["yiverse", "naviya", [346, 650], "left"],
+    ],
+    pair: { zhinu: { star: [26, 38], label: [48, 38], side: "right" }, niulang: { star: [374, 38], label: [352, 38], side: "left" } },
   },
 };
+
+// 织女 (the Weaver Girl, Vega) and 牛郎 (the Cowherd, Altair): the female and
+// male sides of me, standing alone at either edge, 14.6 light years apart.
+const pair = [
+  { id: "zhinu", name: "织女", gloss: "Weaver Girl", star: "Vega", designation: "α Lyr", tone: "writing", other: "牛郎" },
+  { id: "niulang", name: "牛郎", gloss: "Cowherd", star: "Altair", designation: "α Aql", tone: "project", other: "织女" },
+];
 
 // Tiny decorative sparkles in viewBox units, shared by both layouts as fractions.
 const sparkles = [[0.07, 0.36], [0.18, 0.21], [0.32, 0.43], [0.26, 0.61], [0.4, 0.06], [0.69, 0.33], [0.83, 0.06], [0.93, 0.77], [0.88, 0.2], [0.61, 0.86], [0.73, 0.89], [0.2, 0.95], [0.53, 0.91], [0.96, 0.52], [0.04, 0.82]];
@@ -155,6 +181,14 @@ function Sky({ layout, name }) {
         <g className={styles.lines}>
           {layout.lines.map((pts, i) => <polyline key={i} points={pts.map((p) => p.join(",")).join(" ")} />)}
           {layout.dashed.map((pts, i) => <polyline key={i} points={pts.map((p) => p.join(",")).join(" ")} className={styles.dashed} />)}
+          {layout.spans.map(([a, b]) => {
+            const [x1, y1] = layout.bodies[a].star;
+            const [x2, y2] = layout.bodies[b].star;
+            const len = Math.hypot(x2 - x1, y2 - y1);
+            const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+            const ga = 20 * bodies.find((o) => o.id === a).size, gb = 20 * bodies.find((o) => o.id === b).size;
+            return <line key={`${a}-${b}`} x1={x1 + ux * ga} y1={y1 + uy * ga} x2={x2 - ux * gb} y2={y2 - uy * gb} className={styles.span} />;
+          })}
           {bodies.map((b) => {
             const { star, label, side } = layout.bodies[b.id];
             const dir = side === "right" ? 1 : -1;
@@ -163,6 +197,11 @@ function Sky({ layout, name }) {
           })}
           <line x1={layout.earth.at[0] + layout.earth.r * 1.9} y1={layout.earth.at[1]} x2={layout.earth.label[0] - 4} y2={layout.earth.label[1]} className={clsx(styles.connector, styles.earthLine, hover === "earth" && styles.lit)} />
         </g>
+
+        {pair.map((p) => {
+          const [x, y] = layout.pair[p.id].star;
+          return <Star key={p.id} x={x} y={y} size={1.15} tone={p.tone} sky={name} />;
+        })}
 
         <Star x={layout.deneb[0]} y={layout.deneb[1]} size={0.9} tone="project" sky={name} />
         {layout.polaris && <Star x={layout.polaris[0]} y={layout.polaris[1]} size={0.55} tone="writing" sky={name} />}
@@ -195,7 +234,21 @@ function Sky({ layout, name }) {
         />
       </svg>
 
-      <span className={styles.riverMark} lang="zh" style={pct(layout.river)} aria-hidden="true">銀河</span>
+      {layout.spans.map(([a, b, at, side]) => (
+        <span key={`${a}-${b}`} className={clsx(styles.minorLabel, styles.distance, side === "left" && styles.toLeft)} style={pct(at)} aria-hidden="true">
+          {LY[`${a}-${b}`]} ly
+        </span>
+      ))}
+      {pair.map((p) => {
+        const { label, side } = layout.pair[p.id];
+        return (
+          <span key={p.id} className={clsx(styles.lover, styles[p.tone], styles[side])} style={pct(label)} title={`${p.name}, the ${p.gloss}`}>
+            <span className={styles.loverName} lang="zh">{p.name}</span>
+            <span className={styles.meta}>{p.star}<i>/</i><span className={styles.greek}>{p.designation.slice(0, 1)}</span>{p.designation.slice(1)}</span>
+            <span className={styles.loverApart}>14.6 ly to <span lang="zh">{p.other}</span></span>
+          </span>
+        );
+      })}
       <span className={clsx(styles.minorLabel, styles.toLeft)} style={pct([layout.deneb[0] - 22, layout.deneb[1]])} aria-hidden="true">Deneb</span>
       {layout.polaris && <span className={clsx(styles.minorLabel, styles.toLeft)} style={pct([layout.polaris[0] - 14, layout.polaris[1]])} aria-hidden="true">Polaris</span>}
 
@@ -255,7 +308,6 @@ export default function MilkyWay() {
 
         <div className={styles.heading}>
           <h1>poem of <em>life</em></h1>
-          <p>I write on one shore.<br />I build on the other.</p>
         </div>
 
         <div className={styles.shores}>
@@ -267,7 +319,6 @@ export default function MilkyWay() {
         <Sky layout={layouts.narrow} name="narrow" />
 
         <footer className={styles.footer}>
-          <em>The Silver River</em>
           <span>Galactic coordinates<i>/</i><span className={styles.greek}>b = 0°</span></span>
         </footer>
         <ScaleNav current="sky" tone="light" className={styles.scale} />

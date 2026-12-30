@@ -76,15 +76,6 @@
   font-style: italic;
   color: var(--gold);
 }
-.heading p {
-  padding-top: 0.5em;
-  font-family: var(--font-serif-display);
-  font-style: italic;
-  font-size: clamp(18px, 2.2vw, 25px);
-  line-height: 1.45;
-  color: rgb(244 235 215 / 0.86);
-}
-
 .shores {
   display: flex;
   justify-content: space-between;
@@ -245,32 +236,62 @@
 }
 .minorLabel.toLeft { left: auto; right: calc(100% - var(--x) * 1%); }
 
-.riverMark {
+
+/* Light years between neighbours: quieter than the constellations. */
+.lines .span { stroke: rgb(200 214 240 / 0.4); stroke-dasharray: 1 4; stroke-linecap: round; }
+.distance {
+  font-size: max(8px, calc(0.9cqw * var(--k)));
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: rgb(210 222 244 / 0.72);
+  text-shadow: 0 0 6px #0f1a2d, 0 0 12px #0f1a2d;
+  margin: 0 0.4em;
+}
+
+/* 织女 and 牛郎 stand alone at either edge of the sky. */
+.lover {
   position: absolute;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
-  translate: -50% 0;
-  writing-mode: vertical-rl;
-  font-size: max(11px, calc(1.35cqw * var(--k) * 0.75));
-  letter-spacing: 0.35em;
-  color: rgb(239 230 210 / 0.75);
-  animation: fadeIn 2s 0.8s both;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  cursor: default;
+  animation: fadeIn 1.6s 1.4s both;
 }
+.lover.below { translate: -50% 0; align-items: center; text-align: center; }
+.lover.right { translate: 0 -50%; align-items: flex-start; }
+.lover.left { translate: -100% -50%; align-items: flex-end; text-align: right; }
+.loverName {
+  font-family: var(--font-serif-display);
+  font-size: max(15px, calc(2.1cqw * var(--k)));
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  line-height: 1.3;
+  text-shadow: 0 0 14px currentColor;
+}
+.lover.left .loverName { margin-right: -0.3em; }
+.lover.right .loverName { margin-right: 0; }
+.lover .meta { margin: 0.4em 0 0.3em; }
+.loverApart {
+  font-family: var(--font-mono);
+  font-size: max(7px, calc(0.8cqw * var(--k)));
+  letter-spacing: 0.16em;
+  color: rgb(210 222 244 / 0.6);
+}
+.lover.writing .loverName { color: #c4d8ff; }
+.lover.project .loverName { color: #f3c785; }
+.lover.project .meta { color: var(--gold); }
 
 /* Footer */
 .footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: baseline;
   gap: 16px;
   margin-top: 12px;
   padding-top: 16px;
   border-top: 1px solid rgb(239 230 210 / 0.16);
-}
-.footer em {
-  font-family: var(--font-serif-display);
-  font-size: 19px;
-  color: rgb(244 235 215 / 0.85);
 }
 .footer span {
   font-size: 9px;
@@ -283,8 +304,7 @@
   .frame { padding: 0 16px 28px; }
   .topbar { font-size: 9px; letter-spacing: 0.22em; }
   .heading { flex-direction: column; gap: 10px; padding-top: 32px; }
-  .heading p { padding-top: 0; }
-  .shores { margin-top: 32px; }
+    .shores { margin-top: 32px; }
   .shores span { width: 44%; gap: 1em; }
   .footer { flex-direction: column; gap: 6px; }
   .footer span { white-space: nowrap; }
@@ -301,6 +321,6 @@
 @keyframes drift { to { transform: translateX(-40px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .river, .heading, .shores, .label, .minorLabel, .riverMark, .lines polyline, .lines line, .star .twinkle { animation-duration: 0.01s; animation-delay: 0s; }
+  .river, .heading, .shores, .label, .minorLabel, .lover, .lines polyline, .lines line, .star .twinkle { animation-duration: 0.01s; animation-delay: 0s; }
   .sparkle, .earthOrbit, .earthSpin { animation: none; }
 }
