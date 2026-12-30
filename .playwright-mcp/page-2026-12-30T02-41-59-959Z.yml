@@ -1,0 +1,77 @@
+- generic [active] [ref=f6e1]:
+  - main [ref=f6e2]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e5]:
+        - link "Qiming Liu" [ref=f6e6] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f6e7]: A personal atlas/01
+      - generic [ref=f6e8]:
+        - heading [level=1] [ref=f6e9]:
+          - text: poem of
+          - emphasis [ref=f6e10]: life
+        - paragraph [ref=f6e11]: I write on one shore.I build on the other.
+      - generic [ref=f6e12]:
+        - generic [ref=f6e13]:
+          - text: "01"
+          - generic [ref=f6e14]: ✦
+          - text: Writing
+        - generic [ref=f6e15]: 02Projects
+      - generic [ref=f6e17]:
+        - img:
+          - generic [ref=f6e30] [cursor=pointer]
+          - generic [ref=f6e37] [cursor=pointer]
+          - generic [ref=f6e44] [cursor=pointer]
+          - generic [ref=f6e51] [cursor=pointer]
+          - generic [ref=f6e64] [cursor=pointer]
+          - generic [ref=f6e71] [cursor=pointer]
+        - generic [ref=f6e91]: 銀河
+        - generic [ref=f6e92]: Deneb
+        - generic [ref=f6e93]: Polaris
+        - link "Rasalhague/α Oph Emotion Engineering" [ref=f6e94] [cursor=pointer]:
+          - /url: /blog/i-hate-cs-i-thank-cs
+          - generic [ref=f6e95]: Rasalhague/α Oph
+          - generic [ref=f6e96]: Emotion Engineering
+        - link "Vega/α Lyr I Ching" [ref=f6e97] [cursor=pointer]:
+          - /url: /blog/i-ching
+          - generic [ref=f6e98]: Vega/α Lyr
+          - generic [ref=f6e99]: I Ching
+        - link "Mizar/ζ UMa The Matches" [ref=f6e100] [cursor=pointer]:
+          - /url: /blog/the-matches
+          - generic [ref=f6e101]: Mizar/ζ UMa
+          - generic [ref=f6e102]: The Matches
+        - link "Altair/α Aql Pomu" [ref=f6e103] [cursor=pointer]:
+          - /url: https://pomu.io/
+          - generic [ref=f6e104]: Altair/α Aql
+          - generic [ref=f6e105]: Pomu
+        - generic [ref=f6e106]:
+          - generic [ref=f6e107]: Markab/α Peg
+          - generic [ref=f6e108]: Yiverse
+        - link "Navi/γ Cas Naviya" [ref=f6e109] [cursor=pointer]:
+          - /url: https://naviya.tech
+          - generic [ref=f6e110]: Navi/γ Cas
+          - generic [ref=f6e111]: Naviya
+        - link "Sol III/you are here Earth — poem of city" [ref=f6e112] [cursor=pointer]:
+          - /url: /earth
+          - generic [ref=f6e113]: Sol III/you are here
+          - generic [ref=f6e114]:
+            - text: Earth
+            - emphasis [ref=f6e115]: — poem of city
+      - generic [ref=f6e116]:
+        - emphasis [ref=f6e117]: The Silver River
+        - generic [ref=f6e118]: Galactic coordinates/b = 0°
+      - navigation "Worlds" [ref=f6e119]:
+        - list [ref=f6e120]:
+          - listitem [ref=f6e121]:
+            - link "Qiming" [ref=f6e122] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f6e124]:
+            - generic [ref=f6e126]:
+              - text: Milky Way
+              - generic [ref=f6e128]:
+                - text: "10"
+                - superscript [ref=f6e129]: "21"
+                - text: m
+          - listitem [ref=f6e130]:
+            - link "Earth" [ref=f6e132] [cursor=pointer]:
+              - /url: /earth
+  - alert [ref=f6e134]

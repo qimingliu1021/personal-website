@@ -1,0 +1,30 @@
+- generic [active] [ref=f7e1]:
+  - main [ref=f7e2]:
+    - generic [ref=f7e8]:
+      - img "Qiming" [ref=f7e9]
+      - link "Contact" [ref=f7e10] [cursor=pointer]:
+        - /url: mailto:qiming1021@outlook.com
+        - text: Contact ↗
+    - generic [ref=f7e11]:
+      - heading [level=1] [ref=f7e12]:
+        - text: A developer dreamingof being an
+        - emphasis [ref=f7e13]: artist.
+      - paragraph [ref=f7e14]: From Korla to New York.
+    - 'link "Enter the Milky Way: writing and projects" [ref=f7e15] [cursor=pointer]':
+      - /url: /milky-way
+      - generic [ref=f7e25]:
+        - generic [ref=f7e26]: You are here
+        - generic [ref=f7e27]:
+          - text: Enter the Milky Way
+          - generic [ref=f7e28]: ↗
+    - navigation "Worlds" [ref=f7e30]:
+      - list [ref=f7e31]:
+        - listitem [ref=f7e32]:
+          - generic [ref=f7e33]: Universe
+        - listitem [ref=f7e38]:
+          - link "Milky Way" [ref=f7e40] [cursor=pointer]:
+            - /url: /milky-way
+        - listitem [ref=f7e48]:
+          - link "Earth" [ref=f7e50] [cursor=pointer]:
+            - /url: /earth
+  - alert [ref=f7e57]

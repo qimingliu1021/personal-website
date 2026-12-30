@@ -13,6 +13,8 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Mona Sans", ...defaultTheme.fontFamily.sans],
+        serif: ["Cormorant Garamond", ...defaultTheme.fontFamily.serif],
+        mono: ["JetBrains Mono", ...defaultTheme.fontFamily.mono],
         display: [
           ["Mona Sans", ...defaultTheme.fontFamily.sans],
           { fontVariationSettings: '"wdth" 125' },

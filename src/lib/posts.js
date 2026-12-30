@@ -17,7 +17,7 @@ export const posts = [
   },
   {
     slug: "the-matches",
-    title: "The matches",
+    title: "The Matches",
     category: "Connections",
     excerpt: "Notes on the things that find each other.",
     paragraphs: [],
