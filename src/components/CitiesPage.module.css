@@ -8,7 +8,7 @@
   padding-bottom: 72px;
 }
 
-.eyebrow, .cityMeta, .shoreLabel > span, .readingDirection, .element {
+.cityMeta, .shoreLabel > span, .readingDirection, .element {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .16em;
@@ -18,12 +18,10 @@
 
 /* Intro */
 .intro { max-width: 1100px; margin: auto; padding: 28px 5% 36px; }
-.eyebrow { display: flex; justify-content: space-between; gap: 24px; border-bottom: 1px solid #1f3a3333; padding-bottom: 14px; }
 .introBody { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-top: 56px; }
-.title { position: relative; font-size: clamp(48px, 6vw, 76px); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
-.title em { font-family: var(--serif); font-style: italic; font-weight: 400; color: #2f6458; letter-spacing: -.05em; }
-.title strong { font-weight: 700; letter-spacing: -.05em; }
-.titleArc { position: absolute; left: -2px; top: -.62em; width: 5.1em; height: auto; overflow: visible; pointer-events: none; }
+.title { position: relative; font-family: var(--font-poem); font-weight: 400; font-variation-settings: 'opsz' 28; font-size: clamp(50px, 6.6vw, 84px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.title em { margin-left: .1em; font-style: italic; font-weight: 500; color: #2f6458; }
+.titleArc { position: absolute; left: -2px; top: -.66em; width: 5.6em; height: auto; overflow: visible; pointer-events: none; }
 .readingDirection { font-size: 9px; padding-bottom: 10px; }
 
 /* Atlas: west shore / ocean / east shore */
@@ -70,8 +68,6 @@
 
 @media (max-width: 580px) {
   .intro { padding-left: 16px; padding-right: 16px; }
-  .eyebrow { font-size: 8px; gap: 20px; }
-  .eyebrow span:last-child { max-width: 140px; text-align: right; }
   .introBody { display: block; padding-top: 44px; }
   .title { font-size: clamp(44px, 13vw, 64px); }
   .readingDirection { display: block; margin-top: 20px; }

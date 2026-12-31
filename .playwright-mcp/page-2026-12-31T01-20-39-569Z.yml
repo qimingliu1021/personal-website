@@ -1,0 +1,67 @@
+- main [ref=f36e2]:
+  - generic [ref=f36e3]:
+    - link "Back to the Milky Way" [ref=f36e4] [cursor=pointer]:
+      - /url: /milky-way
+    - link "Qiming Liu" [ref=f36e7] [cursor=pointer]:
+      - /url: /
+  - region [ref=f36e9]:
+    - generic [ref=f36e11]:
+      - heading [level=2] [ref=f36e12]:
+        - text: poem of
+        - emphasis [ref=f36e13]: city
+      - generic [ref=f36e14]: Follow the crossing ↓
+    - generic [ref=f36e15]:
+      - generic [ref=f36e16]:
+        - generic [ref=f36e17]:
+          - generic [ref=f36e18]: 01 / The familiar shore
+          - paragraph [ref=f36e19]: China中国
+        - article [ref=f36e20]:
+          - generic [ref=f36e21]:
+            - generic [ref=f36e22]: 01 / Xinjiang, China
+            - generic [ref=f36e23]: –2018
+          - generic [ref=f36e24]:
+            - heading "Korla" [level=3] [ref=f36e25]
+            - generic [ref=f36e26]: 库尔勒
+          - figure "Earth" [ref=f36e27]
+          - paragraph [ref=f36e60]: An oasis at the edge of the desert.
+          - paragraph [ref=f36e61]: Sand dunes meet a green riverbank. Beyond the poplars, a modern city rises into the wide Xinjiang sky.
+        - article [ref=f36e62]:
+          - generic [ref=f36e63]:
+            - generic [ref=f36e64]: 02 / Beijing, China
+            - generic [ref=f36e65]: 2018–2022
+          - generic [ref=f36e66]:
+            - heading "Beijing" [level=3] [ref=f36e67]
+            - generic [ref=f36e68]: 北京
+          - figure "Fire" [ref=f36e69]
+          - paragraph [ref=f36e79]: Four years in the capital.
+          - paragraph [ref=f36e80]: Undergrad among hutongs and ring roads, where old courtyards sit beside the new city.
+      - generic [ref=f36e101]:
+        - generic [ref=f36e102]:
+          - generic [ref=f36e103]: 02 / A widening horizon
+          - paragraph [ref=f36e104]: United States
+        - article [ref=f36e105]:
+          - generic [ref=f36e106]:
+            - generic [ref=f36e107]: 03 / California, USA
+            - generic [ref=f36e108]: "2022"
+          - heading "Berkeley" [level=3] [ref=f36e110]
+          - figure "Wood" [ref=f36e111]
+          - paragraph [ref=f36e127]: Big ideas, with a view of the Bay.
+          - paragraph [ref=f36e128]: An exchange semester of fog on the hills, the Campanile above campus, and the Bay below.
+        - article [ref=f36e129]:
+          - generic [ref=f36e130]:
+            - generic [ref=f36e131]: 04 / New York, USA
+            - generic [ref=f36e132]: 2023–
+          - heading "New York" [level=3] [ref=f36e134]
+          - figure "Metal" [ref=f36e135]
+          - paragraph [ref=f36e147]: A new chapter at NYU.
+          - paragraph [ref=f36e148]: Graduate school in a city of steel and water, where every block moves a little faster.
+  - navigation "Worlds" [ref=f36e150]:
+    - list [ref=f36e151]:
+      - listitem [ref=f36e152]:
+        - link "OUTER UNIVERSE" [ref=f36e153] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=f36e158]:
+        - link "MILKY WAY" [ref=f36e160] [cursor=pointer]:
+          - /url: /milky-way
+      - listitem [ref=f36e168]:
+        - generic [ref=f36e170]: EARTH

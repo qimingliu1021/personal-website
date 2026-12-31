@@ -106,16 +106,18 @@
   animation: rise 1.2s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .heading h1 {
-  font-family: var(--font-serif-display);
-  font-weight: 300;
+  font-family: var(--font-poem);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 28;
   font-size: clamp(54px, 8.4vw, 92px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: #f4ebd7;
 }
 .heading h1 em {
-  margin-left: 0.14em;
+  margin-left: 0.1em;
   font-style: italic;
+  font-weight: 500;
   color: var(--gold);
 }
 .shores {

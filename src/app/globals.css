@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-poem: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --font-serif-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

@@ -158,19 +158,32 @@ function Ocean() {
     <svg className={styles.ocean} viewBox="0 0 360 700" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <filter id="ocean-soft" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="5" />
+          <feGaussianBlur stdDeviation="1.6" />
         </filter>
         <linearGradient id="ocean-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#203457" />
-          <stop offset=".72" stopColor="#203457" />
+          <stop offset=".9" stopColor="#203457" />
           <stop offset="1" stopColor="#203457" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id="shore-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffaf0" stopOpacity=".95" />
+          <stop offset=".88" stopColor="#fffaf0" stopOpacity=".7" />
+          <stop offset="1" stopColor="#fffaf0" stopOpacity="0" />
+        </linearGradient>
+        <filter id="shore-foam" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="1.4" />
+        </filter>
       </defs>
       <path
         filter="url(#ocean-soft)"
         fill="url(#ocean-fade)"
         d="M140 10H225C250 40 285 50 300 85S285 160 300 220S350 330 345 420S330 560 335 700H10C0 600 25 520 30 440S50 320 75 270S110 160 115 100S130 30 140 10Z"
       />
+      {/* White surf along both coasts: the shores the ocean lies between. */}
+      <g filter="url(#shore-foam)" stroke="url(#shore-fade)" fill="none" strokeLinecap="round">
+        <path d="M225 10C250 40 285 50 300 85S285 160 300 220S350 330 345 420S330 560 335 700" strokeWidth="4" vectorEffect="non-scaling-stroke" />
+        <path d="M10 700C0 600 25 520 30 440S50 320 75 270S110 160 115 100S130 30 140 10" strokeWidth="4" vectorEffect="non-scaling-stroke" />
+      </g>
       <path d="M178 10V60L155 110L178 150V290L230 330V430L178 460V700" stroke="#8fa4c4" strokeWidth="1" strokeDasharray="3 4" fill="none" opacity=".7" />
       <path d="M68 290C110 180 220 170 300 360" stroke="#e9e3c8" strokeWidth="1.6" strokeDasharray="0.1 6" strokeLinecap="round" fill="none" />
       <circle cx="68" cy="290" r="4" fill="#f6efd2" />
@@ -201,7 +214,6 @@ export default function CitiesPage() {
   return (
     <section aria-labelledby="cities-heading" className={styles.page}>
       <header className={styles.intro}>
-        <div className={styles.eyebrow}><span>A personal atlas</span><span>Four cities / Two shores / One ocean</span></div>
         <div className={styles.introBody}>
           <h2 id="cities-heading" className={styles.title}>
             <svg className={styles.titleArc} viewBox="0 0 320 70" aria-hidden="true">
@@ -211,7 +223,7 @@ export default function CitiesPage() {
               <circle cx="226" cy="15" r="3.5" fill="#293c38" />
               <path d="M306 30l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z" fill={RED} />
             </svg>
-            <em>poem of</em> <strong>city</strong>
+            poem of <em>city</em>
           </h2>
           <span className={styles.readingDirection}>Follow the crossing ↓</span>
         </div>
